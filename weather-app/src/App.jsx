@@ -3,6 +3,7 @@ import { useState } from 'react'
 // import viteLogo from './assets/vite.svg'
 // import heroImg from './assets/hero.png'
 import './App.css'
+import WeatherCard from './WeatherCard'
 
 function App() {
   const [city, setCity] = useState('');
@@ -37,7 +38,11 @@ function App() {
       placeholder = "Enter a city..."
 
     />
-    <p>Searching for: {city}</p>
+
+    <button onClick={fetchWeather}>
+      {loading ? 'Loading...' : 'Get Weather'}
+    </button>
+    <WeatherCard weather = {weather} />
 
   </div>
   )
